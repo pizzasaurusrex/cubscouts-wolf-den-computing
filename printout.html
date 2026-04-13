@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Wolf Scout Computing Adventure — Activity Sheet</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Nunito:wght@400;700;900&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      font-size: 13px;
+      color: #1a1a2e;
+      background: #fff;
+      padding: 20px 28px;
+    }
+
+    /* ── Page break between sheets ── */
+    .page { page-break-after: always; }
+    .page:last-child { page-break-after: avoid; }
+
+    /* ── Header ── */
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      border-bottom: 3px solid #0f3460;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .wolf-ascii {
+      font-family: 'Courier Prime', monospace;
+      font-size: 10px;
+      line-height: 1.3;
+      color: #e94560;
+      white-space: pre;
+    }
+    .header-text h1 {
+      font-size: 22px;
+      font-weight: 900;
+      color: #0f3460;
+      line-height: 1.1;
+    }
+    .header-text h2 {
+      font-size: 13px;
+      font-weight: 400;
+      color: #555;
+      margin-top: 3px;
+    }
+    .badge {
+      margin-left: auto;
+      background: #0f3460;
+      color: white;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* ── Section headings ── */
+    h3 {
+      font-size: 14px;
+      font-weight: 900;
+      color: #0f3460;
+      margin: 14px 0 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    h3.bug { color: #d62828; }
+
+    /* ── Two-col layout ── */
+    .cols { display: flex; gap: 16px; }
+    .col { flex: 1; }
+
+    /* ── Cards ── */
+    .card {
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+    }
+    .card.green  { border-color: #2d9e4f; background: #f0faf4; }
+    .card.blue   { border-color: #2563eb; background: #eff6ff; }
+    .card.yellow { border-color: #ca8a04; background: #fefce8; }
+    .card.red    { border-color: #d62828; background: #fff5f5; }
+    .card.purple { border-color: #7c3aed; background: #f5f3ff; }
+    .card.cyan   { border-color: #0891b2; background: #f0f9ff; }
+    .card.dark   { border-color: #0f3460; background: #f0f4ff; }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 900;
+      margin-bottom: 5px;
+    }
+    .card p { font-size: 12px; line-height: 1.6; }
+    .card ul { padding-left: 16px; font-size: 12px; line-height: 1.8; }
+
+    /* ── Code blocks ── */
+    code {
+      font-family: 'Courier Prime', monospace;
+      background: #1a1a2e;
+      color: #00d4ff;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+    .code-block {
+      font-family: 'Courier Prime', monospace;
+      background: #1a1a2e;
+      color: #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 12px;
+      line-height: 1.7;
+      margin: 6px 0;
+    }
+    .code-block .kw  { color: #c792ea; }
+    .code-block .str { color: #c3e88d; }
+    .code-block .bad { color: #ff5370; }
+    .code-block .fix { color: #c3e88d; }
+    .code-block .dim { color: #546e7a; }
+
+    /* ── Bug boxes ── */
+    .bug-number {
+      display: inline-block;
+      background: #d62828;
+      color: white;
+      font-weight: 900;
+      font-size: 18px;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 36px;
+      margin-right: 8px;
+      flex-shrink: 0;
+    }
+    .bug-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .bug-header-text strong { font-size: 14px; }
+    .bug-header-text span { font-size: 11px; color: #888; display: block; }
+
+    /* ── Chapter map ── */
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 6px 0;
+    }
+    .chapter-chip {
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* ── Controls ── */
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; margin: 8px 0; }
+    .key {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #f3f4f6;
+      border: 1.5px solid #ccc;
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .key kbd {
+      font-family: 'Courier Prime', monospace;
+      font-size: 13px;
+      background: #0f3460;
+      color: white;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    /* ── Divider ── */
+    hr { border: none; border-top: 1.5px solid #e0e0e0; margin: 14px 0; }
+
+    /* ── Footer ── */
+    .footer {
+      text-align: center;
+      font-size: 10px;
+      color: #aaa;
+      margin-top: 14px;
+      border-top: 1px solid #eee;
+      padding-top: 8px;
+    }
+
+    @media print {
+      body { padding: 14px 20px; }
+      .no-print { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE 1 — LEADER / STATION GUIDE
+══════════════════════════════════════════════════════════ -->
+<div class="page">
+
+  <div class="header">
+    <div class="wolf-ascii">    /\_____/\
+   /  ^   ^  \
+  ( ==  w  == )
+   )  ~~~~~  (
+  ( |  | |  | )
+   \_|__|__|_/</div>
+    <div class="header-text">
+      <h1>Wolf Scout: The Computing Adventure</h1>
+      <h2>Leader / Station Guide &nbsp;·&nbsp; Computing Wolves Badge Activity</h2>
+    </div>
+    <div class="badge">COMPUTING<br>WOLVES</div>
+  </div>
+
+  <div class="cols">
+    <div class="col">
+
+      <h3>Overview</h3>
+      <div class="card dark">
+        <p>Scouts play through a 6-chapter terminal story about a scout who discovers a Raspberry Pi.
+        Each chapter teaches one computer concept. <strong>Three bugs are hidden in the code</strong>
+        — finding and fixing them is part of the fun.</p>
+      </div>
+
+      <h3>Badge Requirements Covered</h3>
+      <div class="card green">
+        <ul>
+          <li><strong>Req 1</strong> — Discover basic computer components (CPU, RAM, Storage, I/O)</li>
+          <li><strong>Req 3</strong> — Create a story using a digital device</li>
+        </ul>
+      </div>
+
+      <h3>Starting the Program</h3>
+      <div class="card blue">
+        <div class="code-block">
+          <span class="dim"># In Terminal, type:</span><br>
+          cd ~/workspace/wolf-scout-story<br>
+          <span class="kw">npx</span> tsx story.tsx
+        </div>
+        <p style="margin-top:6px">Press <code>Space</code> to start, <code>q</code> to quit.</p>
+      </div>
+
+      <h3>Controls</h3>
+      <div class="controls">
+        <div class="key"><kbd>→</kbd> / <kbd>Space</kbd> Next chapter</div>
+        <div class="key"><kbd>←</kbd> Go back</div>
+        <div class="key"><kbd>t</kbd> Title screen</div>
+        <div class="key"><kbd>q</kbd> Quit</div>
+      </div>
+
+    </div>
+    <div class="col">
+
+      <h3>Chapter Map</h3>
+      <div class="chapter-grid">
+        <div class="chapter-chip card green"><p>Ch 1 🌲<br>What is a Computer?</p></div>
+        <div class="chapter-chip card red"><p>Ch 2 🧠<br>CPU — The Brain</p></div>
+        <div class="chapter-chip card blue"><p>Ch 3 💾<br>RAM — Fast Memory</p></div>
+        <div class="chapter-chip card yellow"><p>Ch 4 📁<br>Storage</p></div>
+        <div class="chapter-chip card purple"><p>Ch 5 🔌<br>Input &amp; Output</p></div>
+        <div class="chapter-chip card cyan"><p>Ch 6 🚀<br>Your Turn!</p></div>
+      </div>
+
+      <h3>Station Setup Tips</h3>
+      <div class="card yellow">
+        <ul>
+          <li>Each scout (or pair) gets one computer</li>
+          <li>Open <code>story.tsx</code> in VS Code or TextEdit alongside the terminal</li>
+          <li>Walk through the story first, then hand out the Scout Sheet (page 2)</li>
+          <li>Scouts fix bugs in <code>story.tsx</code>, save, and re-run to see changes</li>
+          <li>Bug #2 (the name) is a great first win — every scout can personalise!</li>
+        </ul>
+      </div>
+
+      <h3>Discussion Questions</h3>
+      <div class="card dark">
+        <ul>
+          <li>Can you find the CPU chip on the Raspberry Pi board?</li>
+          <li>What happens to RAM when you unplug the computer?</li>
+          <li>Name 3 things that use a computer that you wouldn't expect.</li>
+          <li>What would YOU build if you had a Raspberry Pi?</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer">Wolf Scout: The Computing Adventure &nbsp;·&nbsp; Computing Wolves Badge &nbsp;·&nbsp; Leader Guide (Page 1 of 2)</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE 2 — SCOUT ACTIVITY SHEET
+══════════════════════════════════════════════════════════ -->
+<div class="page">
+
+  <div class="header">
+    <div class="wolf-ascii">    /\_____/\
+   /  ^   ^  \
+  ( ==  w  == )
+   )  ~~~~~  (
+  ( |  | |  | )
+   \_|__|__|_/</div>
+    <div class="header-text">
+      <h1>🐛 Bug Hunt Activity Sheet</h1>
+      <h2>Wolf Scout: The Computing Adventure &nbsp;·&nbsp; Find all 3 bugs to complete your mission!</h2>
+    </div>
+    <div class="badge" style="background:#d62828">BUG<br>HUNTER</div>
+  </div>
+
+  <p style="margin-bottom:12px">
+    Open the file <code>story.tsx</code> in a text editor. Three bugs are hiding inside.
+    Find them, fix them, save the file, and run the program again to see your changes!
+  </p>
+
+  <!-- BUG 1 -->
+  <div class="card red" style="margin-bottom:12px">
+    <div class="bug-header">
+      <span class="bug-number">1</span>
+      <div class="bug-header-text">
+        <strong>The Spelling Mistake &nbsp;🔤</strong>
+        <span>Difficulty: ⭐ Easy</span>
+      </div>
+    </div>
+    <p>One of the chapter titles has a <strong>typo</strong> — a word is spelled wrong.
+    Look at all the <code>title:</code> lines in the <code>CHAPTERS</code> section of the file.
+    Can you spot which word is wrong? Fix the spelling and re-run!</p>
+    <div style="margin-top:8px; display:flex; gap:10px; align-items:center;">
+      <div>
+        <div style="font-size:11px; color:#888; margin-bottom:2px">BROKEN (has the typo)</div>
+        <div class="code-block" style="display:inline-block">title: <span class="str">'Chapter 2: The <span class="bad">Brane</span>'</span></div>
+      </div>
+      <div style="font-size:20px; color:#888">→</div>
+      <div>
+        <div style="font-size:11px; color:#888; margin-bottom:2px">FIXED (correct spelling)</div>
+        <div class="code-block" style="display:inline-block">title: <span class="str">'Chapter 2: The <span class="fix">Brain</span>'</span></div>
+      </div>
+    </div>
+    <p style="margin-top:8px">✅ <strong>Fixed when:</strong> Chapter 2's title shows the correct word.</p>
+  </div>
+
+  <!-- BUG 2 -->
+  <div class="card yellow" style="margin-bottom:12px">
+    <div class="bug-header">
+      <span class="bug-number" style="background:#ca8a04">2</span>
+      <div class="bug-header-text">
+        <strong>The Missing Name &nbsp;🏷️</strong>
+        <span>Difficulty: ⭐ Easy — and it's personal!</span>
+      </div>
+    </div>
+    <p>Near the very top of the file there's a line that sets the scout's name.
+    Right now it says <code>'???'</code>. Change it to <strong>YOUR name</strong> and watch
+    it appear throughout the story!</p>
+    <div style="margin-top:8px; display:flex; gap:10px; align-items:center;">
+      <div>
+        <div style="font-size:11px; color:#888; margin-bottom:2px">BROKEN</div>
+        <div class="code-block" style="display:inline-block"><span class="kw">const</span> SCOUT_NAME = <span class="str">'<span class="bad">???</span>'</span>;</div>
+      </div>
+      <div style="font-size:20px; color:#888">→</div>
+      <div>
+        <div style="font-size:11px; color:#888; margin-bottom:2px">FIXED (use YOUR name!)</div>
+        <div class="code-block" style="display:inline-block"><span class="kw">const</span> SCOUT_NAME = <span class="str">'<span class="fix">Alex</span>'</span>;</div>
+      </div>
+    </div>
+    <p style="margin-top:8px">✅ <strong>Fixed when:</strong> Your name shows in the header and story.</p>
+  </div>
+
+  <!-- BUG 3 -->
+  <div class="card purple" style="margin-bottom:12px">
+    <div class="bug-header">
+      <span class="bug-number" style="background:#7c3aed">3</span>
+      <div class="bug-header-text">
+        <strong>The Locked Ending &nbsp;🔒</strong>
+        <span>Difficulty: ⭐⭐ Medium</span>
+      </div>
+    </div>
+    <p>The final badge screen is locked! Near the top of the file there's a flag that
+    controls whether the ending is shown. Find it and flip it from <code>false</code>
+    to <code>true</code>, then finish the last chapter to unlock the completion badge!</p>
+    <div style="margin-top:8px; display:flex; gap:10px; align-items:center;">
+      <div>
+        <div style="font-size:11px; color:#888; margin-bottom:2px">LOCKED</div>
+        <div class="code-block" style="display:inline-block"><span class="kw">const</span> SHOW_ENDING = <span class="bad">false</span>;</div>
+      </div>
+      <div style="font-size:20px; color:#888">→</div>
+      <div>
+        <div style="font-size:11px; color:#888; margin-bottom:2px">UNLOCKED</div>
+        <div class="code-block" style="display:inline-block"><span class="kw">const</span> SHOW_ENDING = <span class="fix">true</span>;</div>
+      </div>
+    </div>
+    <p style="margin-top:8px">✅ <strong>Fixed when:</strong> After Chapter 6 you see the badge completion screen!</p>
+  </div>
+
+  <!-- Tracker -->
+  <div class="card dark">
+    <p style="font-weight:900; font-size:14px; margin-bottom:8px">🏅 Bug Tracker — check them off as you go!</p>
+    <div style="display:flex; gap:20px;">
+      <div style="font-size:16px">☐ &nbsp;Bug #1 — Fixed the typo</div>
+      <div style="font-size:16px">☐ &nbsp;Bug #2 — Added my name</div>
+      <div style="font-size:16px">☐ &nbsp;Bug #3 — Unlocked the ending</div>
+    </div>
+  </div>
+
+  <div class="footer">Wolf Scout: The Computing Adventure &nbsp;·&nbsp; Computing Wolves Badge &nbsp;·&nbsp; Scout Activity Sheet (Page 2 of 2)</div>
+</div>
+
+</body>
+</html>
